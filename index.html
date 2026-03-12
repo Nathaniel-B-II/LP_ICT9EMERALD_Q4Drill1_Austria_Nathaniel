@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drill 1</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: darkcyan;
+        }
+
+        .container{
+            background-color: antiquewhite;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+
+        input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+
+        button{
+            padding: 8px 15px;
+        }
+
+        .output{
+            margin-top: 15px;
+            text-align: left;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2> Electricity Consumption Classifier</h2>
+    <input type="number" id="usage" placeholder="(kWh) Enter electricity usage">
+    <br>
+    <button onclick="evaluateUsage()"> Compute Classification</button>
+    <div class="output">
+        <p id="category"> </p>
+        <P id="description"> </P>
+    </div>
+</div>
+    
+<script>
+function evaluateUsage() {
+    var usage = document.getElementById("usage").value;
+
+    if (usage === "") {
+        alert("Please enter an electricity usage value.")
+        return;
+    }
+
+    usage = Number(usage);
+    var description = "";
+
+    if(usage >=500){
+        description = "Heavy electricity user";
+    } else if(usage >= 300){
+        description = "Higher electricity user";
+    } else if(usage >= 200){
+        description = "Average electricity user";
+    } else if(usage >= 100){
+        description = "Average residential rate";
+    } else {
+        description = "Discounted electricity rates";
+    }
+
+    var category = "";
+    if(usage >= 500){
+        category = "Very High Consumption";
+    } else if(usage >= 300){
+        category = "High Consumption";
+    } else if(usage >= 200){
+        category = "Average Consumption";
+    } else if(usage >= 100){
+        category = "Low Consumption";
+    } else {
+        category = "Lifeline Consumer";
+    }
+
+
+
+
+    document.getElementById("category").innerHTML = "Category: " + category;
+    document.getElementById("description").innerHTML = "Description: " + description;
+}
+</script>
+
+</body>
+</html>
